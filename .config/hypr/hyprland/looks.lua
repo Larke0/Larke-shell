@@ -26,7 +26,7 @@ hl.config({
 		shadow = {
 			enabled = false,
 			range = 15,
-			render_power = 5,
+			render_power = 4,
 			color = "rgba(1a1a1aee)",
 		},
 	},
@@ -56,11 +56,11 @@ hl.curve("softSnap", { type = "bezier", points = { { 0.4, 0 }, { 0.2, 1 } } })
 hl.curve("fluent", { type = "bezier", points = { { 0.0, 0.0 }, { 0.2, 1.0 } } })
 
 -- Spring Curves
-hl.curve("spring_menu", { type = "spring", mass = 1, stiffness = 80, dampening = 14 })
-hl.curve("spring_window", { type = "spring", mass = 1, stiffness = 30, dampening = 8 })
-hl.curve("spring_open", { type = "spring", mass = 1, stiffness = 30, dampening = 8 })
-hl.curve("spring_workspace", { type = "spring", mass = 1.2, stiffness = 30, dampening = 10 })
-hl.curve("spring_special", { type = "spring", mass = 1, stiffness = 30, dampening = 8 })
+hl.curve("spring_menu", { type = "spring", mass = 1, stiffness = 350, dampening = 28 })
+hl.curve("spring_window", { type = "spring", mass = 1, stiffness = 280, dampening = 24 })
+hl.curve("spring_open", { type = "spring", mass = 1, stiffness = 280, dampening = 24 })
+hl.curve("spring_workspace", { type = "spring", mass = 0.9, stiffness = 280, dampening = 26 })
+hl.curve("spring_special", { type = "spring", mass = 1, stiffness = 280, dampening = 24 })
 
 -- -----------------------------------------------------------------------------
 -- 3. Standalone Animation Tree Mappings (Hyprland 0.55+ API standard)

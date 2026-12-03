@@ -6,6 +6,10 @@
   },
   "display": {
     "separator": " ",
+    "size": {
+      "binaryPrefix": "jedec",
+      "ndigits": 0
+    },
     "color": {
       "separator": "magenta",
       "keys": "magenta",
@@ -87,10 +91,13 @@
       "type": "custom",
       "format": "\u001b[36m┌─────── Disk Usage ───────┐\u001b[0m"
     },
-    {
+   {
       "type": "disk",
       "key": " ",
-      "format": "  \u001b[1m󰋊\u001b[0m {2} {3}"
+      "percent": {
+        "type": 1
+      },
+      "format": "  \u001b[1m󰋊\u001b[0m \u001b[32m{size-free}\u001b[0m \u001b[97m{size-total} ({size-percentage})\u001b[0m"
     },
     {
       "type": "custom",
