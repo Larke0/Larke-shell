@@ -34,12 +34,44 @@ local function smart_maximize()
 	end
 end
 
-local function disable_scroll()
-	hl.config({ input = { scroll_factor = 0 } })
-end
+local scroll_disabled = false
+local scroll_watchdog_timer = nil
 
 local function enable_scroll()
+	if not scroll_disabled then
+		return
+	end
+	scroll_disabled = false
+	if scroll_watchdog_timer then
+		scroll_watchdog_timer:set_enabled(false)
+	end
 	hl.config({ input = { scroll_factor = 2 } })
+end
+
+local function disable_scroll()
+	if scroll_disabled then
+		return
+	end
+	scroll_disabled = true
+	hl.config({ input = { scroll_factor = 0 } })
+
+	if hl.timer then
+		if not scroll_watchdog_timer then
+			scroll_watchdog_timer = hl.timer(function()
+				-- If Super_L is no longer reported as held, restore scrolling and stop timer
+				local super_held = false
+				if hl.is_key_down then
+					local ok, down = pcall(hl.is_key_down, "Super_L")
+					super_held = ok and down == true
+				end
+				if not super_held then
+					enable_scroll()
+				end
+			end, { timeout = 1000, type = "repeat" })
+		else
+			scroll_watchdog_timer:set_enabled(true)
+		end
+	end
 end
 
 local function launch_menu()

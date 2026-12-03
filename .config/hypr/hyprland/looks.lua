@@ -59,7 +59,7 @@ hl.curve("fluent", { type = "bezier", points = { { 0.0, 0.0 }, { 0.2, 1.0 } } })
 hl.curve("spring_menu", { type = "spring", mass = 1, stiffness = 350, dampening = 28 })
 hl.curve("spring_window", { type = "spring", mass = 1, stiffness = 280, dampening = 24 })
 hl.curve("spring_open", { type = "spring", mass = 1, stiffness = 280, dampening = 24 })
-hl.curve("spring_workspace", { type = "spring", mass = 0.9, stiffness = 280, dampening = 26 })
+hl.curve("spring_workspace", { type = "spring", mass = 0.95, stiffness = 280, dampening = 26 })
 hl.curve("spring_special", { type = "spring", mass = 1, stiffness = 280, dampening = 24 })
 
 -- -----------------------------------------------------------------------------
