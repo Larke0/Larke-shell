@@ -2,9 +2,9 @@
 
 hl.on("hyprland.start", function()
 	-- Security & Authentication
-	hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
-	hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
-	hl.exec_cmd("sleep 0.5 && hyprlock")
+	--hl.exec_cmd("gnome-keyring-daemon --start --components=secrets")
+	--hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
+	--hl.exec_cmd("sleep 0.5 && hyprlock")
 
 	-- Background Utilities
 	--hl.exec_cmd("hypridle")
@@ -14,7 +14,7 @@ hl.on("hyprland.start", function()
 
 	-- Desktop Application Boot Stack
 	local lock_wait = "~/.config/hypr/scripts/lock-wait.sh"
-	hl.exec_cmd(lock_wait .. " && systemd-run --user --slice=app.slice --unit=caelestia-shell-daemon caelestia shell")
+	--hl.exec_cmd(lock_wait .. " && systemd-run --user --slice=app.slice --unit=caelestia-shell-daemon caelestia shell")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store")
 	hl.exec_cmd("wl-paste --type image --watch cliphist store")
 	--hl.exec_cmd("fcitx5")

@@ -41,3 +41,14 @@ hl.window_rule({ match = { class = "^(btop)$" }, no_blur = false })
 
 hl.window_rule({ match = { class = "^(steam)$" }, float = true })
 hl.window_rule({ match = { class = "^(steam)$", initial_title = "^(Steam)$" }, float = false })
+
+-- Make zen pop up windows float
+hl.window_rule({
+	match = {
+		initial_title = "^(Little Zen)",
+		class = "^(zen-twilight)",
+	},
+	float = true,
+	size = { "monitor_w * 0.7", "monitor_h * 0.8" },
+	center = true,
+})
